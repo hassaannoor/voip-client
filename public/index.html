@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <meta name="description" content="Simple peer-to-peer voice rooms.">
+    <title>Cloudflare VoIP</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="panel">
+      <p class="eyebrow">PEER-TO-PEER AUDIO</p>
+      <h1>Voice, together.</h1>
+      <p class="intro">Start a room and share its link to talk directly with friends.</p>
+
+      <form id="room-form">
+        <label for="room">Room name</label>
+        <div class="room-entry">
+          <input id="room" name="room" maxlength="48" autocomplete="off" required>
+          <button class="button button-primary" id="join" type="submit">Join room</button>
+        </div>
+      </form>
+
+      <div class="room-tools">
+        <button class="text-button" id="copy-link" type="button">Copy invite link</button>
+        <span id="status" role="status" aria-live="polite">Ready when you are</span>
+      </div>
+
+      <section class="call-area" aria-label="Call controls">
+        <div class="participant-card">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="participant-count">Not in a room</span>
+        </div>
+        <div class="controls">
+          <button class="button button-secondary" id="mute" type="button" disabled>Mute mic</button>
+          <button class="button button-danger" id="leave" type="button" disabled>Leave room</button>
+        </div>
+      </section>
+
+      <div id="remote-audio" class="remote-audio" aria-label="Other participants"></div>
+      <p class="note">Your microphone is only used after you join. Use headphones to avoid echo.</p>
+    </main>
+  </body>
+</html>

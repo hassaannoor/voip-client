@@ -1,0 +1,205 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101522;
+  color: #f3f5fa;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgb(76 91 166 / 20%), transparent 42%),
+    #101522;
+}
+
+.panel {
+  width: min(100%, 560px);
+  padding: clamp(24px, 6vw, 48px);
+  border: 1px solid #293145;
+  border-radius: 24px;
+  background: #171e2d;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 28%);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #9da9ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+.intro {
+  margin: 12px 0 32px;
+  color: #aeb8ca;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  color: #d7dceb;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.room-entry,
+.room-tools,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #38445b;
+  border-radius: 10px;
+  outline: none;
+  background: #101522;
+  color: #f3f5fa;
+  font: inherit;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #9da9ff;
+  outline-offset: 3px;
+}
+
+.button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.button:not(:disabled):hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button-primary {
+  background: #7785ff;
+  color: #101522;
+}
+
+.button-secondary {
+  background: #2a3448;
+  color: #f3f5fa;
+}
+
+.button-danger {
+  background: #492d3b;
+  color: #ffb3c9;
+}
+
+.room-tools {
+  justify-content: space-between;
+  min-height: 46px;
+  color: #aeb8ca;
+  font-size: 0.85rem;
+}
+
+.text-button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: #b7c0ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: #e0e4ff;
+}
+
+.call-area {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #293145;
+  border-radius: 16px;
+  background: #131a28;
+}
+
+.participant-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d7dceb;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #667187;
+}
+
+.live-dot.active {
+  background: #6de0a8;
+  box-shadow: 0 0 12px rgb(109 224 168 / 50%);
+}
+
+.controls {
+  margin-top: 18px;
+}
+
+.remote-audio {
+  display: grid;
+  gap: 8px;
+}
+
+.note {
+  margin: 20px 0 0;
+  color: #8490a6;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 460px) {
+  .room-entry,
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .room-entry .button,
+  .controls .button {
+    width: 100%;
+  }
+
+  .room-tools {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 0;
+  }
+}
